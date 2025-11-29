@@ -39,12 +39,56 @@
             </div>
         </div>
 
+        <!-- Seção Principal: Conversor Interativo (Demonstração Prática) -->
+        <div class="card" style="background: linear-gradient(135deg, #f0f6fc 0%, #ffffff 100%); border-left: 5px solid var(--accent);">
+            <h2 style="color: var(--accent);">🔄 Conversor de Pedidos - Veja o Adapter em Ação!</h2>
+            <p style="margin-bottom: 18px; font-size: 1.05em;">
+                <strong>Teste agora:</strong> Selecione uma plataforma para ver como o Adapter converte diferentes formatos em uma interface padrão.
+            </p>
+
+            <div class="buttons">
+                <button class="primary" onclick="selectPlatform('ifood')">📱 iFood (JSON)</button>
+                <button class="primary" onclick="selectPlatform('rappi')">📱 Rappi (XML)</button>
+                <button class="primary" onclick="selectPlatform('ubereats')">📱 Uber Eats (Custom)</button>
+            </div>
+
+            <div id="platformInfo" style="display: none; margin-bottom: 20px;">
+                <h3 id="platformTitle" style="color: var(--accent); margin-bottom: 12px;"></h3>
+                <p id="platformDesc" style="color: var(--muted); margin-bottom: 16px; font-size: 0.95em;"></p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                    <div>
+                        <strong style="display: block; margin-bottom: 8px;">📥 Entrada (Formato Original):</strong>
+                        <div class="api-format" id="inputFormat"></div>
+                    </div>
+                    <div>
+                        <strong style="display: block; margin-bottom: 8px;">📤 Saída (Padrão):</strong>
+                        <div class="api-format" id="outputFormat"></div>
+                    </div>
+                </div>
+
+                <div style="background: rgba(40, 167, 69, 0.1); border-left: 4px solid var(--success); padding: 12px; border-radius: 6px; margin-bottom: 16px;">
+                    <p style="color: #27ae60; font-weight: 600; margin: 0;">✅ O Adapter converteu o pedido automaticamente de um formato incompatível para a interface padrão!</p>
+                </div>
+
+                <h3 style="color: #0b2d4a; margin-bottom: 12px;">🧪 Teste com um Pedido Personalizado:</h3>
+                <div class="order-input">
+                    <input type="text" id="customOrder" placeholder="Digite um pedido no formato da plataforma selecionada...">
+                    <button class="success" onclick="convertCustomOrder()">Converter</button>
+                </div>
+
+                <div id="customResult" style="display: none; margin-top: 16px;">
+                    <strong style="display: block; margin-bottom: 8px;">Resultado da Conversão:</strong>
+                    <div class="api-format" id="customOutput"></div>
+                </div>
+            </div>
+        </div>
+
         <!-- Tabs de navegação -->
         <div class="card">
             <div class="tabs">
                 <button class="tab-button active" onclick="switchTab('visao-geral')">📊 Visão Geral</button>
                 <button class="tab-button" onclick="switchTab('plataformas')">🏢 Plataformas</button>
-                <button class="tab-button" onclick="switchTab('conversor')">🔄 Conversor</button>
                 <button class="tab-button" onclick="switchTab('codigo')">💻 Código</button>
                 <button class="tab-button" onclick="switchTab('beneficios')">✨ Benefícios</button>
             </div>
@@ -167,39 +211,6 @@ String pedido =
                     <div class="flow-item"><strong>Adapters</strong><br>Conversão de dados</div>
                     <div class="flow-arrow">→</div>
                     <div class="flow-item"><strong>Interface Uniforme</strong><br>PlataformaDelivery</div>
-                </div>
-            </div>
-
-            <!-- Aba: Conversor -->
-            <div id="conversor" class="tab-content">
-                <h2>🔄 Conversor de Pedidos</h2>
-                <p style="margin-bottom: 16px;">Teste o adapter em tempo real. Selecione uma plataforma e veja a conversão:</p>
-
-                <div class="buttons">
-                    <button class="primary" onclick="selectPlatform('ifood')">📱 iFood (JSON)</button>
-                    <button class="primary" onclick="selectPlatform('rappi')">📱 Rappi (XML)</button>
-                    <button class="primary" onclick="selectPlatform('ubereats')">📱 Uber Eats (Custom)</button>
-                </div>
-
-                <div id="platformInfo" style="display: none; margin-bottom: 20px;">
-                    <h3 id="platformTitle"></h3>
-                    <p id="platformDesc" style="color: var(--muted); margin-bottom: 12px;"></p>
-
-                    <strong>Entrada (Formato Original):</strong>
-                    <div class="api-format" id="inputFormat"></div>
-
-                    <strong style="display: block; margin-top: 12px;">Saída (Padrão):</strong>
-                    <div class="api-format" id="outputFormat"></div>
-
-                    <div class="order-input" style="margin-top: 16px;">
-                        <input type="text" id="customOrder" placeholder="Digite um pedido personalizado...">
-                        <button class="success" onclick="convertCustomOrder()">Converter</button>
-                    </div>
-
-                    <div id="customResult" style="display: none; margin-top: 12px;">
-                        <strong>Resultado:</strong>
-                        <div class="api-format" id="customOutput"></div>
-                    </div>
                 </div>
             </div>
 
