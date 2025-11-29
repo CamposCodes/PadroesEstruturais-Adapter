@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Pedidos - Adapter Pattern</title>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚚 Sistema de Pedidos - Adapter Pattern</h1>
+            <p class="subtitle">Demonstração Interativa do Padrão Adapter</p>
+        </header>
+
+        <!-- Estatísticas -->
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-icon">📦</div>
+                <div class="stat-content">
+                    <div class="stat-number" id="orderCount">0</div>
+                    <div class="stat-label">Pedidos Processados</div>
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">🔄</div>
+                <div class="stat-content">
+                    <div class="stat-number" id="platformCount">3</div>
+                    <div class="stat-label">Plataformas Adaptadas</div>
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <div class="stat-number" id="successRate">0%</div>
+                    <div class="stat-label">Taxa de Conversão</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs de navegação -->
+        <div class="card">
+            <div class="tabs">
+                <button class="tab-button active" onclick="switchTab('visao-geral')">📊 Visão Geral</button>
+                <button class="tab-button" onclick="switchTab('plataformas')">🏢 Plataformas</button>
+                <button class="tab-button" onclick="switchTab('conversor')">🔄 Conversor</button>
+                <button class="tab-button" onclick="switchTab('codigo')">💻 Código</button>
+                <button class="tab-button" onclick="switchTab('beneficios')">✨ Benefícios</button>
+            </div>
+
+            <!-- Aba: Visão Geral -->
+            <div id="visao-geral" class="tab-content active">
+                <h2>🎓 O que é o Padrão Adapter?</h2>
+                <p style="margin-bottom: 16px;">
+                    O <strong>Adapter Pattern</strong> é um padrão estrutural que permite que objetos com interfaces incompatíveis trabalhem juntos. 
+                    Ele funciona como um "tradutor" entre diferentes sistemas.
+                </p>
+
+                <h3>Como Funciona com Pedidos de Delivery:</h3>
+                <div class="visualization">
+                    <div class="platform-boxes">
+                        <div class="platform-box">📱 iFood<br><small>JSON</small></div>
+                        <div class="platform-box">📱 Rappi<br><small>XML</small></div>
+                        <div class="platform-box">📱 Uber Eats<br><small>Customizado</small></div>
+                    </div>
+                    <div class="flow-down">⬇️</div>
+                    <div class="flow-vertical">
+                        <div class="adapter-box">🔧 Adapters<br>Conversão</div>
+                        <div class="flow-down">⬇️</div>
+                        <div class="standard-interface">✅ Interface Padrão<br>PlataformaDelivery</div>
+                    </div>
+                </div>
+
+                <h3>Problema Resolvido:</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-item">
+                        <h4>❌ Sem o Adapter</h4>
+                        <p>Cada plataforma tem um formato diferente. O código fica complexo com muitas conversões manuais.</p>
+                        <code style="display: block; margin-top: 8px;">if (isIfood) { parseJson() }
+else if (isRappi) { parseXml() }
+else if (isUberEats) { parseCustom() }</code>
+                    </div>
+                    <div class="comparison-item">
+                        <h4>✅ Com o Adapter</h4>
+                        <p>Todas as plataformas implementam a mesma interface. Código limpo e extensível.</p>
+                        <code style="display: block; margin-top: 8px;">PlataformaDelivery plat = 
+  new AdapterIfood();
+String pedido = 
+  plat.getPedido();</code>
+                    </div>
+                </div>
+
+                <h3>Componentes Principais:</h3>
+                <ul>
+                    <li><strong>PlataformaDelivery (Target):</strong> Interface padrão que define o contrato</li>
+                    <li><strong>AdapterIfood, AdapterRappi, AdapterUberEats (Adapters):</strong> Convertem APIs específicas para a interface padrão</li>
+                    <li><strong>ApiIfood, ApiRappi, ApiUberEats (Adaptees):</strong> APIs originais com formatos diferentes</li>
+                    <li><strong>GerenciadorPedidos (Client):</strong> Utiliza os adapters sem conhecer detalhes</li>
+                </ul>
+            </div>
+
+            <!-- Aba: Plataformas -->
+            <div id="plataformas" class="tab-content">
+                <h2>🏢 Plataformas de Delivery</h2>
+                <p style="margin-bottom: 18px;">Veja como cada plataforma é adaptada para a interface padrão:</p>
+
+                <div class="platform-showcase">
+                    <!-- iFood -->
+                    <div class="platform-card ifood">
+                        <div class="platform-header">
+                            <div class="platform-icon">📱</div>
+                            <div>
+                                <div class="platform-name">iFood</div>
+                                <span class="format-badge json">JSON</span>
+                            </div>
+                        </div>
+                        <p style="margin-bottom: 10px; font-size: 0.9em; color: var(--muted);">
+                            Formato nativo em <strong>JSON</strong>. API estruturada com campos específicos.
+                        </p>
+                        <strong style="font-size: 0.9em; display: block; margin-bottom: 8px;">Formato Original (JSON):</strong>
+                        <div class="api-format">{"id_pedido":"IF123","itens":"Café,Pão","valor_total":"15.50"}</div>
+                        <strong style="font-size: 0.9em; display: block; margin-bottom: 8px;">Após Adapter:</strong>
+                        <div class="api-format">IFOOD|IF123|Café,Pão|15.50</div>
+                    </div>
+
+                    <!-- Rappi -->
+                    <div class="platform-card rappi">
+                        <div class="platform-header">
+                            <div class="platform-icon">📱</div>
+                            <div>
+                                <div class="platform-name">Rappi</div>
+                                <span class="format-badge xml">XML</span>
+                            </div>
+                        </div>
+                        <p style="margin-bottom: 10px; font-size: 0.9em; color: var(--muted);">
+                            Formato nativo em <strong>XML</strong>. Estrutura com tags e hierarquia.
+                        </p>
+                        <strong style="font-size: 0.9em; display: block; margin-bottom: 8px;">Formato Original (XML):</strong>
+                        <div class="api-format">&lt;pedido&gt;&lt;codigo&gt;RP456&lt;/codigo&gt;&lt;produtos&gt;Suco,Torta&lt;/produtos&gt;&lt;total&gt;22.00&lt;/total&gt;&lt;/pedido&gt;</div>
+                        <strong style="font-size: 0.9em; display: block; margin-bottom: 8px;">Após Adapter:</strong>
+                        <div class="api-format">RAPPI|RP456|Suco,Torta|22.00</div>
+                    </div>
+
+                    <!-- Uber Eats -->
+                    <div class="platform-card ubereats">
+                        <div class="platform-header">
+                            <div class="platform-icon">📱</div>
+                            <div>
+                                <div class="platform-name">Uber Eats</div>
+                                <span class="format-badge custom">Customizado</span>
+                            </div>
+                        </div>
+                        <p style="margin-bottom: 10px; font-size: 0.9em; color: var(--muted);">
+                            Formato customizado com separadores específicos (pipe |).
+                        </p>
+                        <strong style="font-size: 0.9em; display: block; margin-bottom: 8px;">Formato Original:</strong>
+                        <div class="api-format">UE789|Cappuccino;Croissant|18.75</div>
+                        <strong style="font-size: 0.9em; display: block; margin-bottom: 8px;">Após Adapter:</strong>
+                        <div class="api-format">UBEREATS|UE789|Cappuccino;Croissant|18.75</div>
+                    </div>
+                </div>
+
+                <div class="adapter-flow" style="margin-top: 24px;">
+                    <div class="flow-item"><strong>APIs Diferentes</strong><br>Formatos próprios</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-item"><strong>Adapters</strong><br>Conversão de dados</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-item"><strong>Interface Uniforme</strong><br>PlataformaDelivery</div>
+                </div>
+            </div>
+
+            <!-- Aba: Conversor -->
+            <div id="conversor" class="tab-content">
+                <h2>🔄 Conversor de Pedidos</h2>
+                <p style="margin-bottom: 16px;">Teste o adapter em tempo real. Selecione uma plataforma e veja a conversão:</p>
+
+                <div class="buttons">
+                    <button class="primary" onclick="selectPlatform('ifood')">📱 iFood (JSON)</button>
+                    <button class="primary" onclick="selectPlatform('rappi')">📱 Rappi (XML)</button>
+                    <button class="primary" onclick="selectPlatform('ubereats')">📱 Uber Eats (Custom)</button>
+                </div>
+
+                <div id="platformInfo" style="display: none; margin-bottom: 20px;">
+                    <h3 id="platformTitle"></h3>
+                    <p id="platformDesc" style="color: var(--muted); margin-bottom: 12px;"></p>
+
+                    <strong>Entrada (Formato Original):</strong>
+                    <div class="api-format" id="inputFormat"></div>
+
+                    <strong style="display: block; margin-top: 12px;">Saída (Padrão):</strong>
+                    <div class="api-format" id="outputFormat"></div>
+
+                    <div class="order-input" style="margin-top: 16px;">
+                        <input type="text" id="customOrder" placeholder="Digite um pedido personalizado...">
+                        <button class="success" onclick="convertCustomOrder()">Converter</button>
+                    </div>
+
+                    <div id="customResult" style="display: none; margin-top: 12px;">
+                        <strong>Resultado:</strong>
+                        <div class="api-format" id="customOutput"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aba: Código -->
+            <div id="codigo" class="tab-content">
+                <h2>💻 Exemplo de Implementação</h2>
+
+                <h3>1. Interface Padrão (Target):</h3>
+                <div class="demo-output"><code>
+<span class="code-keyword">public interface</span> <span class="code-type">PlataformaDelivery</span> {<br>
+&nbsp;&nbsp;<span class="code-type">String</span> getPedido();<br>
+&nbsp;&nbsp;<span class="code-keyword">void</span> setPedido(<span class="code-type">String</span> pedido);<br>
+}
+                </code></div>
+
+                <h3>2. Adapter para iFood (JSON):</h3>
+                <div class="demo-output"><code>
+<span class="code-keyword">public class</span> <span class="code-type">AdapterIfood</span> <span class="code-keyword">implements</span> <span class="code-type">PlataformaDelivery</span> {<br>
+&nbsp;&nbsp;<span class="code-keyword">private</span> <span class="code-type">ApiIfood</span> apiIfood;<br>
+<br>
+&nbsp;&nbsp;<span class="code-keyword">@Override</span><br>
+&nbsp;&nbsp;<span class="code-keyword">public</span> <span class="code-type">String</span> getPedido() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-type">String</span> json = apiIfood.obterPedidoJson();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> converterJsonParaPadrao(json);<br>
+&nbsp;&nbsp;}<br>
+<br>
+&nbsp;&nbsp;<span class="code-keyword">private</span> <span class="code-type">String</span> converterJsonParaPadrao(<span class="code-type">String</span> json) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// Extrai campos JSON e monta formato padrão</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-string">"IFOOD|"</span> + id + <span class="code-string">"|"</span> + itens + <span class="code-string">"|"</span> + valor;<br>
+&nbsp;&nbsp;}<br>
+}
+                </code></div>
+
+                <h3>3. Usando os Adapters:</h3>
+                <div class="demo-output"><code>
+<span class="code-comment">// Gerenciador de Pedidos - Cliente</span><br>
+<span class="code-type">GerenciadorPedidos</span> gerenciador = <span class="code-keyword">new</span> <span class="code-type">GerenciadorPedidos</span>();<br>
+<br>
+<span class="code-comment">// Trocar de plataforma é simples!</span><br>
+gerenciador.setPlataforma(<span class="code-keyword">new</span> <span class="code-type">AdapterIfood</span>());<br>
+gerenciador.setPedido(<span class="code-string">"IFOOD|IF123|Café,Pão|15.50"</span>);<br>
+<br>
+<span class="code-comment">// Mesma interface, diferentes plataformas</span><br>
+gerenciador.setPlataforma(<span class="code-keyword">new</span> <span class="code-type">AdapterRappi</span>());<br>
+gerenciador.setPedido(<span class="code-string">"RAPPI|RP456|Suco,Torta|22.00"</span>);<br>
+<br>
+gerenciador.setPlataforma(<span class="code-keyword">new</span> <span class="code-type">AdapterUberEats</span>());<br>
+gerenciador.setPedido(<span class="code-string">"UBEREATS|UE789|..."</span>);<br>
+<br>
+<span class="code-comment">// Acessar pedido padronizado</span><br>
+<span class="code-type">String</span> pedidoPadrao = gerenciador.getPedidoPadronizado();
+                </code></div>
+            </div>
+
+            <!-- Aba: Benefícios -->
+            <div id="beneficios" class="tab-content">
+                <h2>✨ Principais Benefícios</h2>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔌</div>
+                        <h4>Integração Simplificada</h4>
+                        <p>Adicionar novas plataformas sem alterar o código cliente</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📦</div>
+                        <h4>Reutilização de Código</h4>
+                        <p>Lógica de negócio separada da conversão de formatos</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔄</div>
+                        <h4>Flexibilidade</h4>
+                        <p>Trocar plataformas em tempo de execução</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h4>Desacoplamento</h4>
+                        <p>Cliente não precisa conhecer detalhes das APIs</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">✅</div>
+                        <h4>Compatibilidade</h4>
+                        <p>Sistemas legados trabalham com novos facilmente</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h4>Testabilidade</h4>
+                        <p>Mockar adapters para testes é mais fácil</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 24px;">Comparação de Abordagens:</h3>
+                <div class="benefit-grid">
+                    <div class="benefit-item problem">
+                        <h4>❌ Sem o Adapter</h4>
+                        <p><strong>Problema:</strong> Código espalhado verificando tipos</p>
+                        <code style="display: block; margin-top: 8px;">if (obj instanceof ApiIfood) { ... }
+if (obj instanceof ApiRappi) { ... }
+if (obj instanceof ApiUberEats) { ... }</code>
+                    </div>
+                    <div class="benefit-item">
+                        <h4>✅ Com o Adapter</h4>
+                        <p><strong>Solução:</strong> Interface uniforme</p>
+                        <code style="display: block; margin-top: 8px;">PlataformaDelivery plat = ...;
+String pedido = plat.getPedido();
+plat.setPedido(pedido);</code>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 24px;">Casos de Uso do Adapter:</h3>
+                <ul>
+                    <li><strong>Integração com APIs externas:</strong> Adaptar diferentes serviços web</li>
+                    <li><strong>Compatibilidade com bibliotecas:</strong> Usar bibliotecas antigas com novos projetos</li>
+                    <li><strong>Migração de sistemas:</strong> Manter código antigo funcionando com novo</li>
+                    <li><strong>Multi-plataforma:</strong> Um código funciona em vários sistemas (iFood, Rappi, Uber)</li>
+                    <li><strong>Evolução de software:</strong> Adicionar novos requisitos sem quebrar existentes</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>Padrão Adapter</strong> - Demonstração Interativa</p>
+            <p>Implementado em Java | Visualizado em HTML/CSS/JavaScript</p>
+            <p>DCC078 - Aspectos Avançados em Engenharia de Software (UFJF/ICE)</p>
+        </footer>
+    </div>
+</body>
+</html>
+
+    <script>
+        // Dados das plataformas
+        const platforms = {
+            ifood: {
+                name: 'iFood',
+                icon: '📱',
+                format: 'JSON',
+                description: 'API iFood usa formato JSON com campos específicos',
+                input: '{"id_pedido":"IF123","itens":"Café,Pão","valor_total":"15.50"}',
+                output: 'IFOOD|IF123|Café,Pão|15.50',
+                examples: [
+                    { input: '{"id_pedido":"IF456","itens":"Bolo,Leite","valor_total":"25.00"}', output: 'IFOOD|IF456|Bolo,Leite|25.00' },
+                    { input: '{"id_pedido":"IF789","itens":"Pizza","valor_total":"45.00"}', output: 'IFOOD|IF789|Pizza|45.00' }
+                ]
+            },
+            rappi: {
+                name: 'Rappi',
+                icon: '📱',
+                format: 'XML',
+                description: 'API Rappi usa formato XML com tags e hierarquia',
+                input: '<pedido><codigo>RP456</codigo><produtos>Suco,Torta</produtos><total>22.00</total></pedido>',
+                output: 'RAPPI|RP456|Suco,Torta|22.00',
+                examples: [
+                    { input: '<pedido><codigo>RP123</codigo><produtos>Hambúrguer</produtos><total>30.00</total></pedido>', output: 'RAPPI|RP123|Hambúrguer|30.00' },
+                    { input: '<pedido><codigo>RP789</codigo><produtos>Refrigerante,Batata</produtos><total>18.00</total></pedido>', output: 'RAPPI|RP789|Refrigerante,Batata|18.00' }
+                ]
+            },
+            ubereats: {
+                name: 'Uber Eats',
+                icon: '📱',
+                format: 'Customizado',
+                description: 'API Uber Eats usa formato customizado com separadores pipe',
+                input: 'UE789|Cappuccino;Croissant|18.75',
+                output: 'UBEREATS|UE789|Cappuccino;Croissant|18.75',
+                examples: [
+                    { input: 'UE123|Café|5.00', output: 'UBEREATS|UE123|Café|5.00' },
+                    { input: 'UE456|Espresso;Muffin|12.00', output: 'UBEREATS|UE456|Espresso;Muffin|12.00' }
+                ]
+            }
+        };
+
+        let currentPlatform = null;
+        let processedOrders = 0;
+
+        function switchTab(tabName) {
+            // Esconder todas as abas
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Remover active de todos os botões
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Mostrar aba selecionada
+            document.getElementById(tabName).classList.add('active');
+
+            // Adicionar active ao botão clicado
+            event.target.classList.add('active');
+        }
+
+        function selectPlatform(platform) {
+            currentPlatform = platforms[platform];
+            const info = document.getElementById('platformInfo');
+            
+            document.getElementById('platformTitle').textContent = 
+                `${currentPlatform.icon} ${currentPlatform.name} (${currentPlatform.format})`;
+            document.getElementById('platformDesc').textContent = 
+                currentPlatform.description;
+            document.getElementById('inputFormat').textContent = 
+                currentPlatform.input;
+            document.getElementById('outputFormat').textContent = 
+                currentPlatform.output;
+            
+            info.style.display = 'block';
+            document.getElementById('customResult').style.display = 'none';
+        }
+
+        function convertCustomOrder() {
+            const input = document.getElementById('customOrder').value;
+            if (!input) return;
+
+            let output = input;
+            
+            if (currentPlatform.name === 'iFood') {
+                try {
+                    const parsed = JSON.parse(input);
+                    output = `IFOOD|${parsed.id_pedido}|${parsed.itens}|${parsed.valor_total}`;
+                } catch (e) {
+                    output = 'Erro: JSON inválido';
+                }
+            } else if (currentPlatform.name === 'Rappi') {
+                const codMatch = input.match(/<codigo>([^<]+)<\/codigo>/);
+                const prodMatch = input.match(/<produtos>([^<]+)<\/produtos>/);
+                const totalMatch = input.match(/<total>([^<]+)<\/total>/);
+                
+                if (codMatch && prodMatch && totalMatch) {
+                    output = `RAPPI|${codMatch[1]}|${prodMatch[1]}|${totalMatch[1]}`;
+                } else {
+                    output = 'Erro: XML inválido';
+                }
+            } else if (currentPlatform.name === 'Uber Eats') {
+                output = input.startsWith('UE') ? 
+                    `UBEREATS|${input}` : 
+                    `UBEREATS|${input}`;
+            }
+
+            document.getElementById('customOutput').textContent = output;
+            document.getElementById('customResult').style.display = 'block';
+            processedOrders++;
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('orderCount').textContent = processedOrders;
+            const rate = processedOrders > 0 ? '100%' : '0%';
+            document.getElementById('successRate').textContent = rate;
+        }
+
+        // Inicializar
+        updateStats();
+    </script>
+
+    <style>
+        :root {
+            --bg: #f6f8fa;
+            --surface: #ffffff;
+            --muted: #6a737d;
+            --border: #e1e4e8;
+            --accent: #0366d6;
+            --success: #28a745;
+            --warning: #ffc53d;
+            --danger: #d1242f;
+            --shadow: 0 1px 2px rgba(27,31,35,0.04), 0 8px 24px rgba(27,31,35,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            background-color: var(--bg);
+            color: #24292e;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 32px auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin: 0 0 8px 0;
+            color: #0b2d4a;
+        }
+
+        .subtitle {
+            font-size: 0.95em;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 1.2rem;
+            color: #0b2d4a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card h3 {
+            font-size: 0.95rem;
+            color: #0b2d4a;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .stat {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 16px;
+            border-radius: 10px;
+            background: linear-gradient(180deg, #ffffff, #fbfdff);
+            border: 1px solid var(--border);
+        }
+
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            background: rgba(3, 102, 214, 0.08);
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .stat-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #092a4a;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            padding: 10px 16px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--muted);
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .tab-button:hover {
+            color: var(--accent);
+        }
+
+        .tab-button.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .platform-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .platform-card {
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            background: linear-gradient(180deg, #fff, #fcfeff);
+            transition: all 0.3s;
+        }
+
+        .platform-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(3, 102, 214, 0.1);
+        }
+
+        .platform-card.ifood {
+            border-left: 4px solid #EA1D2C;
+        }
+
+        .platform-card.rappi {
+            border-left: 4px solid #FFB000;
+        }
+
+        .platform-card.ubereats {
+            border-left: 4px solid #000000;
+        }
+
+        .platform-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .platform-icon {
+            font-size: 2rem;
+        }
+
+        .platform-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #0b2d4a;
+        }
+
+        .format-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: #f0f2f5;
+            color: var(--muted);
+        }
+
+        .format-badge.json {
+            background: rgba(52, 152, 219, 0.1);
+            color: #2980b9;
+        }
+
+        .format-badge.xml {
+            background: rgba(231, 76, 60, 0.1);
+            color: #c0392b;
+        }
+
+        .format-badge.custom {
+            background: rgba(46, 204, 113, 0.1);
+            color: #27ae60;
+        }
+
+        .api-format {
+            background: #f6f8fa;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            color: #0b2d4a;
+            word-break: break-all;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+
+        .adapter-flow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: linear-gradient(90deg, #f0f2f5, #ffffff, #f0f2f5);
+            border-radius: 6px;
+            margin: 16px 0;
+            font-size: 0.9rem;
+        }
+
+        .flow-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+        }
+
+        .flow-item strong {
+            color: var(--accent);
+        }
+
+        .flow-arrow {
+            font-size: 1.4rem;
+            color: var(--success);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        button {
+            padding: 10px 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        button.primary {
+            background: var(--accent);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        button.primary:hover {
+            opacity: 0.9;
+        }
+
+        button.success {
+            background: var(--success);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        button.secondary {
+            background: transparent;
+        }
+
+        button:hover {
+            border-color: var(--accent);
+        }
+
+        .order-input {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .comparison-item {
+            padding: 16px;
+            background: linear-gradient(180deg, #fff, #fcfeff);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .comparison-item h4 {
+            margin-bottom: 12px;
+            color: var(--accent);
+            font-size: 0.95rem;
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 16px;
+        }
+
+        .benefit-item {
+            background: linear-gradient(180deg, #fff, #fcfeff);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--success);
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .benefit-item h4 {
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .benefit-item p {
+            color: var(--muted);
+            font-size: 0.85em;
+            line-height: 1.5;
+        }
+
+        .benefit-item.problem {
+            border-left-color: var(--danger);
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            color: var(--accent);
+        }
+
+        .demo-output {
+            background: #f6f8fa;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            color: #0b2d4a;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 12px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .feature-card {
+            background: linear-gradient(180deg, #fff, #fcfeff);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            transition: all 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+            box-shadow: 0 2px 8px rgba(3, 102, 214, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .feature-card h4 {
+            color: var(--accent);
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 0.8em;
+            line-height: 1.4;
+        }
+
+        ul {
+            padding-left: 18px;
+        }
+
+        ul li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.85em;
+            margin-top: 40px;
+        }
+
+        .code-line {
+            display: block;
+            padding: 4px 0;
+        }
+
+        .code-keyword {
+            color: #d1242f;
+        }
+
+        .code-type {
+            color: var(--accent);
+        }
+
+        .code-string {
+            color: #24a24a;
+        }
+
+        .code-comment {
+            color: var(--muted);
+        }
+
+        .visualization {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .platform-boxes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            width: 100%;
+        }
+
+        .platform-box {
+            background: white;
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+            color: #0b2d4a;
+        }
+
+        .adapter-box {
+            background: var(--success);
+            color: white;
+            border: 2px solid var(--success);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .standard-interface {
+            background: var(--accent);
+            color: white;
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .flow-vertical {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 250px;
+        }
+
+        .flow-down {
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--success);
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .platform-showcase {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.4rem;
+            }
+
+            .tabs {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</html>
