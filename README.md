@@ -21,16 +21,16 @@
 
 ## 🧐 Sobre <a name="sobre"></a>
 > **Disciplina:** DCC078 – Aspectos Avançados em Engenharia de Software   </br>
-> **Projeto:** Demonstração do padrão Adapter em um sistema de gerenciamento de pedidos de delivery   </br>
+> **Projeto:** Demonstração do padrão Adapter em um sistema de gerenciamento de pedidos de múltiplas plataformas de delivery   </br>
 > **Docente:** Prof. Marco Antônio Pereira Araújo  </br>
 > **Data de entrega:** 28/11/2025   </br>
 > **Aluno:** [Gabriel Campos Lima Alves](#autor)  </br>
 
 ### Padrão Adapter
 Implementação do padrão **Adapter** aplicada a um sistema de gerenciamento de pedidos de múltiplas plataformas de delivery (iFood, Rappi, Uber Eats). O foco é trabalhar com interfaces incompatíveis de forma uniforme, demonstrando:
-- Uso de uma interface comum (`PlataformaDelivery`) para diferentes APIs
+- Uso de uma interface comum (`PlataformaDelivery`) que define o contrato para todas as plataformas
 - Adaptação de múltiplos formatos (JSON, XML, Customizado) para um padrão único
-- Conversão transparente de pedidos entre plataformas
+- Conversão transparente de pedidos entre diferentes APIs
 - Desacoplamento do código cliente das implementações específicas
 - Facilidade de adicionar novas plataformas sem alterar código existente
 - Tratamento uniforme de diferentes sistemas sem type casting
@@ -38,7 +38,7 @@ Implementação do padrão **Adapter** aplicada a um sistema de gerenciamento de
 Também há uma interface de demonstração interativa inclusa: [Interface de Demonstração](https://camposcodes.github.io/PadroesEstruturais-Adapter/)
 
 ## 📐 Diagrama de Classe <a name="diagrama"></a>
-O diagrama abaixo representa a arquitetura do projeto, enfatizando a adaptação de APIs e interfaces:
+O diagrama abaixo representa a arquitetura do projeto, enfatizando a adaptação de APIs com interfaces incompatíveis:
 
 ```
                     ┌─────────────────┐
@@ -65,21 +65,21 @@ O diagrama abaixo representa a arquitetura do projeto, enfatizando a adaptação
 ```
 
 ## 🚀 Funcionalidades <a name="funcionalidades"></a>
-### Sistema de Gerenciamento de Pedidos
+### Sistema de Gerenciamento de Pedidos - Delivery
 - **PlataformaDelivery**: Interface que define o contrato comum para todas as plataformas
-- **AdapterIfood**: Adapta API JSON do iFood para interface padrão
-- **AdapterRappi**: Adapta API XML do Rappi para interface padrão
-- **AdapterUberEats**: Adapta formato customizado do Uber Eats para interface padrão
-- **ApiIfood, ApiRappi, ApiUberEats**: APIs adaptadas (classes que simulam as APIs reais)
-- **GerenciadorPedidos**: Cliente que utiliza adapters sem conhecer detalhes das APIs
+- **AdapterIfood**: Adapta a API JSON do iFood para a interface padrão
+- **AdapterRappi**: Adapta a API XML do Rappi para a interface padrão
+- **AdapterUberEats**: Adapta o formato customizado do Uber Eats para a interface padrão
+- **ApiIfood, ApiRappi, ApiUberEats**: APIs adaptadas que simulam as plataformas reais com formatos diferentes
+- **GerenciadorPedidos**: Cliente que utiliza os adapters sem conhecer detalhes das implementações específicas
 
 ### Recursos
 - ✅ Implementação do padrão Adapter via interface `PlataformaDelivery`
-- ✅ Conversão de 3 formatos diferentes (JSON, XML, Customizado) para padrão único
+- ✅ Conversão de 3 formatos diferentes (JSON, XML, Customizado) para um padrão único
 - ✅ Adaptação transparente entre plataformas em tempo de execução
-- ✅ Operações de mudança de plataforma dinâmica
+- ✅ Operações de mudança de plataforma dinâmica sem alterar o cliente
 - ✅ Cobertura de testes com JUnit 5 (13 testes incluídos)
-- ✅ Interface HTML5 interativa para demonstração
+- ✅ Interface HTML5 interativa para demonstração visual
 
 ##  Tecnologias <a name="tecnologias"></a>
 - **Java 11+**
@@ -142,10 +142,11 @@ mvn package
 - A interface apresenta:
   - Explicação visual do padrão Adapter
   - Comparação de formatos (JSON, XML, Customizado)
-  - Conversor interativo de pedidos
-  - Exemplos de código implementação
+  - Conversor interativo de pedidos (seção principal)
+  - Exemplos de código da implementação
+  - Plataformas de delivery e seus formatos
   - Benefícios e casos de uso do padrão
-  - Demonstração de múltiplas plataformas
+  - Demonstração ao vivo de múltiplas plataformas
 
 ### Testes Inclusos
 1. **deveRetornarPedidoIfood** - Valida pedido armazenado no adapter iFood
