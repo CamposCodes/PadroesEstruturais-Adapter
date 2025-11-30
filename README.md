@@ -36,33 +36,18 @@ Implementação do padrão **Adapter** aplicada a um sistema de gerenciamento de
 - Tratamento uniforme de diferentes sistemas sem type casting
 
 Também há uma interface de demonstração interativa inclusa: [Interface de Demonstração](https://camposcodes.github.io/PadroesEstruturais-Adapter/)
+Também há uma interface de demonstração interativa inclusa: [Interface de Demonstração](https://camposcodes.github.io/PadroesEstruturais-Composite/)
+<p align="center">
+	<img src="./screenshot.png" alt="Captura da interface - Demonstração Composite" width="900" />
+</p>
 
 ## 📐 Diagrama de Classe <a name="diagrama"></a>
-O diagrama abaixo representa a arquitetura do projeto, enfatizando a adaptação de APIs com interfaces incompatíveis:
+O diagrama abaixo representa a arquitetura do projeto, enfatizando a composição de itens e a estrutura hierárquica:
 
-```
-                    ┌─────────────────┐
-                    │ PlataformaDelivery
-                    │    (Interface)
-                    └────────┬────────┘
-                             │
-                   ┌─────────┼─────────┐
-                   │         │         │
-        ┌──────────▼──┐  ┌──▼─────────┐  ┌───────────▼──┐
-        │ AdapterIfood│  │ AdapterRappi│  │AdapterUberEats
-        └──────────┬──┘  └──┬──────────┘  └───────────┬──┘
-                   │         │                         │
-        ┌──────────▼──┐  ┌──▼─────────┐  ┌───────────▼──┐
-        │  ApiIfood   │  │  ApiRappi   │  │ ApiUberEats
-        │   (JSON)    │  │   (XML)     │  │  (Custom)
-        └─────────────┘  └─────────────┘  └──────────────┘
+<p align="center">
+	<img src="./Adapter.png" alt="Diagrama de Classe - Composite" width="800"/>
+</p>
 
-┌──────────────────────────────────────────────────────┐
-│        GerenciadorPedidos (Client)
-│   Utiliza PlataformaDelivery sem conhecer
-│   os detalhes das APIs específicas
-└──────────────────────────────────────────────────────┘
-```
 
 ## 🚀 Funcionalidades <a name="funcionalidades"></a>
 ### Sistema de Gerenciamento de Pedidos - Delivery
